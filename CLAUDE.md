@@ -16,19 +16,19 @@ faculty/        LaTeX source — the manual is authored here
   preamble.tex    geometry, fonts, caption and heading styles
   sections/       01-introduction.tex … 06-final-reminders.tex
   figures/        fig-NN-<slug>.png, plus seal-usjr.png / seal-scs.png
-For Faculty/    frozen v1.0 Word document and its released PDF
+(original) For Faculty/   frozen v1.0 Word document and its released PDF
 For Students/   (in progress — empty)
 ```
 
 ## Source of truth
 
-`faculty/sections/*.tex` is authoritative. The `.docx` in `For Faculty/` is the frozen
+`faculty/sections/*.tex` is authoritative. The `.docx` in `(original) For Faculty/` is the frozen
 v1.0 record — **do not edit it, and do not treat it as current**. It was converted once;
 there is no converter in the repo and re-deriving the `.tex` from it would discard
 hand edits.
 
 `faculty/main.pdf` is a build output and is gitignored. Build with
-`cd faculty && latexmk -pdf main.tex`.
+`cd faculty && latexmk main.tex` (XeLaTeX, selected by `.latexmkrc`).
 
 To answer a question about what the manual says, grep `faculty/sections/` — it is plain
 text now, so read it directly rather than opening the PDF.
@@ -62,12 +62,23 @@ Before committing any new figure, confirm the redaction survives being copied ou
 
 ## LaTeX conventions
 
-- **Only base packages.** `preamble.tex` uses nothing beyond base LaTeX + `mathptmx`,
-  `graphicx`, `etoolbox` and `hyperref`, so the manual builds on a minimal TeX install
-  with no downloads. That is why headings, captions and page geometry are hand-rolled
-  rather than using `titlesec`/`caption`/`geometry`. Do not add a package dependency to
-  solve a formatting problem without a strong reason — the local MiKTeX here cannot
-  install packages (its package-manager config is broken).
+- **XeLaTeX, not pdfLaTeX.** The manual is set in **CMU Concrete**, a system-installed
+  OpenType font (`cmunorm`/`cmunobx`/`cmunoti`/`cmunobi`), which only XeLaTeX +
+  `fontspec` can reach. `.latexmkrc` sets `$pdf_mode = 5` so plain `latexmk` picks the
+  right engine. Do not switch back to pdfLaTeX — the font is the whole point.
+- **Typography matches the Word original exactly**, and these numbers came from the
+  docx style definitions, not guesswork: body 12pt, section 20pt, subsection 16pt bold,
+  sub-subheading 14pt bold, figure caption 10pt. They live in `preamble.tex` as
+  `\sectionsize`, `\subsectionsize`, `\subsubsectionsize` and `\captionsize`.
+- **Otherwise, base packages only.** Beyond `fontspec`, `preamble.tex` uses only
+  `graphicx`, `etoolbox` and `hyperref`. That is why headings, captions and page
+  geometry are hand-rolled rather than using `titlesec`/`caption`/`geometry`. Do not add
+  a package dependency to solve a formatting problem without a strong reason — the local
+  MiKTeX here cannot install packages (its package-manager config is broken), so an
+  extra dependency will simply fail to build.
+- **Long URLs** need the `\UrlBreaks` extension in `preamble.tex` to break at all;
+  Canvas links have few natural break points and will otherwise run into the margin.
+  Write them as `\url{...}`, not `\href{url}{url}`.
 - **Cross-references:** `\figref{fig:label}` renders "Fig. 12". `\ref{sec:label}` for
   sections. Never hard-code a number.
 - **Body indent:** `main.tex` sets `\leftskip` to `\bodyindent` for running text.
@@ -78,7 +89,7 @@ Before committing any new figure, confirm the redaction survives being copied ou
   environment with `\caption` and a `\label{fig:...}`. Numbering follows position
   automatically. The `fig-NN-` filename prefix records original order and is not
   what determines the printed number.
-- Verify a change with `latexmk -pdf main.tex`; the build is currently clean with zero
+- Verify a change with `latexmk main.tex`; the build is currently clean with zero
   undefined references and zero overfull boxes. Keep it that way.
 
 ## Known conversion caveat
@@ -88,7 +99,7 @@ order. Word anchors floating images independently of the text flow, so a pair pl
 side by side can appear in the XML in the opposite order to how it reads. Exactly one
 such pair was found and corrected (Figs. 3 and 4); every other figure was checked
 against the released PDF and matches. If a figure ever looks wrong for its caption,
-this is the reason — compare against `For Faculty/*.pdf`.
+this is the reason — compare against `(original) For Faculty/*.pdf`.
 
 ## Committing
 

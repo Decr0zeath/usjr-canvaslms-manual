@@ -13,7 +13,7 @@ This repository holds the source and released copies of the manuals so revisions
 
 The faculty manual is authored in **LaTeX** under [`faculty/`](./faculty). The
 original Word document and its released PDF are kept in
-[`For Faculty/`](./For%20Faculty) as the record of version 1.0.
+[`(original) For Faculty/`](./%28original%29%20For%20Faculty) as the record of version 1.0.
 
 ### For Faculty — *USJ-R Canvas LMS Simple Manual*
 
@@ -39,14 +39,24 @@ Not yet written. The intended scope is the student-side counterpart: finding cou
 
 ## Building
 
-Requires any TeX distribution (TeX Live, MiKTeX, MacTeX). The preamble deliberately
-sticks to packages that ship with every distribution, so there is nothing to install.
+Requires a TeX distribution (TeX Live, MiKTeX, MacTeX) and the **CMU Concrete**
+font installed on the system — the manual is set in it, matching the original.
+On TeX Live it also ships as the `cm-unicode` package.
+
+The document is built with **XeLaTeX**, which is what reaches a system font.
+`faculty/.latexmkrc` selects the engine, so no flag is needed:
 
 ```sh
 cd faculty
-latexmk -pdf main.tex     # produces main.pdf
+latexmk main.tex          # produces main.pdf via XeLaTeX
 latexmk -C                # remove build artifacts
 ```
+
+Apart from `fontspec`, the preamble sticks to packages that ship with every
+distribution, so there is otherwise nothing to install.
+
+Typography reproduces the Word original: body 12pt, section 20pt,
+subsection 16pt bold, sub-subheading 14pt bold, figure captions 10pt.
 
 `faculty/main.pdf` is a build output and is not committed.
 

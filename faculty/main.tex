@@ -1,13 +1,14 @@
 % ===========================================================================
 % USJ-R Canvas LMS Simple Manual — For Faculty
 %
-% Build:  latexmk -pdf main.tex      (run from this directory)
+% Engine: XeLaTeX — required for the CMU Concrete system font.
+% Build:  latexmk main.tex           (.latexmkrc selects XeLaTeX)
 % Clean:  latexmk -C
 %
 % Edit prose in sections/*.tex. Edit presentation in preamble.tex.
-% Never hard-code a figure number — use \cref{fig:...}.
+% Never hard-code a figure number — use \figref{fig:...}.
 % ===========================================================================
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article}
 
 \input{preamble}
 
