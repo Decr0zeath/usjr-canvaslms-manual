@@ -39,9 +39,10 @@ Not yet written. The intended scope is the student-side counterpart: finding cou
 
 ## Building
 
-Requires a TeX distribution (TeX Live, MiKTeX, MacTeX) and the **CMU Concrete**
-font installed on the system — the manual is set in it, matching the original.
-On TeX Live it also ships as the `cm-unicode` package.
+Requires a TeX distribution (TeX Live, MiKTeX, MacTeX) and the **Cambria** and
+**Cambria Math** fonts installed on the system. Both ship with Windows and with
+Microsoft Office; on Linux or macOS without Office they must be installed
+separately, or the `\setmainfont` line in `preamble.tex` swapped for a local font.
 
 The document is built with **XeLaTeX**, which is what reaches a system font.
 `faculty/.latexmkrc` selects the engine, so no flag is needed:
@@ -55,8 +56,8 @@ latexmk -C                # remove build artifacts
 Apart from `fontspec`, the preamble sticks to packages that ship with every
 distribution, so there is otherwise nothing to install.
 
-Typography reproduces the Word original: body 12pt, section 20pt,
-subsection 16pt bold, sub-subheading 14pt bold, figure captions 10pt.
+Typography: body 12pt, section 20pt bold, subsection 16pt bold,
+sub-subheading 14pt bold, figure captions 10pt — set in Cambria Math.
 
 `faculty/main.pdf` is a build output and is not committed.
 

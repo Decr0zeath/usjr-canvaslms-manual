@@ -62,14 +62,20 @@ Before committing any new figure, confirm the redaction survives being copied ou
 
 ## LaTeX conventions
 
-- **XeLaTeX, not pdfLaTeX.** The manual is set in **CMU Concrete**, a system-installed
-  OpenType font (`cmunorm`/`cmunobx`/`cmunoti`/`cmunobi`), which only XeLaTeX +
-  `fontspec` can reach. `.latexmkrc` sets `$pdf_mode = 5` so plain `latexmk` picks the
-  right engine. Do not switch back to pdfLaTeX — the font is the whole point.
-- **Typography matches the Word original exactly**, and these numbers came from the
-  docx style definitions, not guesswork: body 12pt, section 20pt, subsection 16pt bold,
-  sub-subheading 14pt bold, figure caption 10pt. They live in `preamble.tex` as
-  `\sectionsize`, `\subsectionsize`, `\subsubsectionsize` and `\captionsize`.
+- **XeLaTeX, not pdfLaTeX.** The manual is set in **Cambria Math**, a system-installed
+  OpenType font, which only XeLaTeX + `fontspec` can reach. `.latexmkrc` sets
+  `$pdf_mode = 5` so plain `latexmk` picks the right engine. Do not switch back to
+  pdfLaTeX — the font is the whole point.
+- **Cambria Math has only one face.** It ships Regular with no bold and no italic, so
+  `\setmainfont` maps `BoldFont`/`ItalicFont`/`BoldItalicFont` onto **Cambria**, whose
+  text glyphs are the same design. Do not remove those options: without them XeLaTeX
+  synthesises a smeared fake bold, and this manual bolds every Canvas UI name. If you
+  change the main font, check the log lists real files for `'bold'` and `'italic'`
+  rather than a faked variant.
+- **Sizes** live in `preamble.tex` as `\sectionsize`, `\subsectionsize`,
+  `\subsubsectionsize` and `\captionsize`: body 12pt, section 20pt bold, subsection
+  16pt bold, sub-subheading 14pt bold, figure caption 10pt. All but the section weight
+  were read from the original docx style definitions rather than estimated.
 - **Otherwise, base packages only.** Beyond `fontspec`, `preamble.tex` uses only
   `graphicx`, `etoolbox` and `hyperref`. That is why headings, captions and page
   geometry are hand-rolled rather than using `titlesec`/`caption`/`geometry`. Do not add

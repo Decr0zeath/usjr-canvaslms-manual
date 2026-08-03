@@ -2,12 +2,12 @@
 % Preamble — page geometry, fonts, and the look of the manual.
 % Change presentation here; change wording in sections/.
 %
-% ENGINE: XeLaTeX (not pdfLaTeX). The manual is set in CMU Concrete, which is
+% ENGINE: XeLaTeX (not pdfLaTeX). The manual is set in Cambria Math, which is
 % an OpenType/TrueType system font, so it needs XeLaTeX + fontspec to reach it.
 % .latexmkrc selects the right engine, so plain `latexmk main.tex` works.
 %
-% Fonts and sizes below reproduce the original Word document exactly:
-%   body 12pt · section 20pt · subsection 16pt bold
+% Sizes below follow the original Word document:
+%   body 12pt · section 20pt bold · subsection 16pt bold
 %   sub-subheading 14pt bold · figure caption 10pt
 % ---------------------------------------------------------------------------
 
@@ -16,10 +16,18 @@
 \usepackage{etoolbox}
 \usepackage[hidelinks]{hyperref}
 
-% CMU Concrete — installed system-wide (cmunorm/cmunobx/cmunoti/cmunobi).
-% If a machine lacks it, TeX Live's "cm-unicode" package provides the same
-% faces; failing that, comment this out to fall back to Latin Modern.
-\setmainfont{CMU Concrete}
+% Cambria Math for the body text.
+%
+% "Cambria Math" ships exactly one face (Regular) — it has no bold or italic.
+% Left on its own, XeLaTeX would synthesise a smeared fake bold, which this
+% manual would show off badly since every Canvas UI name is bold. So upright
+% text is Cambria Math and the other three faces come from Cambria, whose text
+% glyphs are the same design. The join is invisible; the bold is real.
+\setmainfont{Cambria Math}[
+  BoldFont       = Cambria Bold,
+  ItalicFont     = Cambria Italic,
+  BoldItalicFont = Cambria Bold Italic,
+]
 
 % --- page layout: US Letter, 1in margins ----------------------------------
 \setlength{\oddsidemargin}{0in}      % + 1in built-in offset
@@ -54,7 +62,7 @@
 % of the body indent that main.tex switches on.
 \renewcommand\section{\@startsection{section}{1}{0pt}%
   {-1.6em \@plus -0.3em \@minus -0.2em}{0.8em \@plus 0.2em}%
-  {\leftskip0pt\normalfont\sectionsize}}
+  {\leftskip0pt\normalfont\sectionsize\bfseries}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}%
   {-1.2em \@plus -0.3em \@minus -0.2em}{0.6em \@plus 0.2em}%
   {\leftskip0pt\normalfont\subsectionsize\bfseries}}
