@@ -11,18 +11,27 @@ Do not scaffold package manifests, CI, linters, or test harnesses here. Nothing 
 ## Layout
 
 ```
-For Faculty/    USJ-R Canvas LMS - Simple Manual.docx   <- source of truth
-                USJ-R Canvas LMS - Simple Manual.pdf    <- exported for distribution
+faculty/        LaTeX source — the manual is authored here
+  main.tex        skeleton, \input order, title and TOC
+  preamble.tex    geometry, fonts, caption and heading styles
+  sections/       01-introduction.tex … 06-final-reminders.tex
+  figures/        fig-NN-<slug>.png, plus seal-usjr.png / seal-scs.png
+For Faculty/    frozen v1.0 Word document and its released PDF
 For Students/   (in progress — empty)
 ```
 
 ## Source of truth
 
-The `.docx` is authoritative; the `.pdf` is an export of it. They must be committed together — a PDF that lags the docx is the main failure mode in a repo like this.
+`faculty/sections/*.tex` is authoritative. The `.docx` in `For Faculty/` is the frozen
+v1.0 record — **do not edit it, and do not treat it as current**. It was converted once;
+there is no converter in the repo and re-deriving the `.tex` from it would discard
+hand edits.
 
-Both are binary, so `git diff` says nothing useful. To inspect content, read the PDF with the Read tool (it takes a `pages` range) rather than trying to diff. To answer a question about what the manual says, read the relevant pages — do not infer from filenames or from this file's summary.
+`faculty/main.pdf` is a build output and is gitignored. Build with
+`cd faculty && latexmk -pdf main.tex`.
 
-Chapter-to-page map for the faculty manual (36 pages): §1 Introduction p2 · §2 Course Setup p3–21 · §3 Assessments and Rubrics p22–28 · §4 Gradebook and Analytics p29–33 · §5 Engagement Tools p34–35 · §6 Final Reminders p36.
+To answer a question about what the manual says, grep `faculty/sections/` — it is plain
+text now, so read it directly rather than opening the PDF.
 
 ## Institution-specific facts
 
@@ -39,7 +48,8 @@ Match the existing manual — it is consistent, so follow it rather than inventi
 
 - Third person, present tense, addressing faculty ("Faculty may edit...", not "You can edit...").
 - Canvas UI elements in **bold**: **Settings**, **Publish**, **Update Course Details**.
-- Every figure is numbered and captioned `Fig. N. Caption` and is referenced from the body text as `(Fig. N)` before it appears. Inserting a figure mid-document renumbers everything after it — check the cross-references.
+- Every figure is captioned and referenced from the body before it appears. Reference it
+  with `\figref{fig:label}`, never a literal number — see the LaTeX conventions below.
 - Bold is used sparingly for genuine warnings and institutional policy, not for emphasis in general.
 
 ## Screenshots and privacy
@@ -50,22 +60,38 @@ Student names and other personal data must be redacted **in the image, before in
 
 Before committing any new figure, confirm the redaction survives being copied out of the PDF.
 
-## Planned LaTeX migration
+## LaTeX conventions
 
-The user intends to move authoring from Word to LaTeX. **This has not started.** Until it does, edit the `.docx`; do not treat the repo as if it were already a TeX project.
+- **Only base packages.** `preamble.tex` uses nothing beyond base LaTeX + `mathptmx`,
+  `graphicx`, `etoolbox` and `hyperref`, so the manual builds on a minimal TeX install
+  with no downloads. That is why headings, captions and page geometry are hand-rolled
+  rather than using `titlesec`/`caption`/`geometry`. Do not add a package dependency to
+  solve a formatting problem without a strong reason — the local MiKTeX here cannot
+  install packages (its package-manager config is broken).
+- **Cross-references:** `\figref{fig:label}` renders "Fig. 12". `\ref{sec:label}` for
+  sections. Never hard-code a number.
+- **Body indent:** `main.tex` sets `\leftskip` to `\bodyindent` for running text.
+  Headings reset it via `\leftskip0pt` in their `\@startsection` style argument, and
+  `figure` resets it via `\AtBeginEnvironment`. Anything else that must sit flush or
+  centred (the colophon in chapter 6) needs its own `\leftskip`/`\rightskip` reset.
+- **Adding a figure:** drop the image in `faculty/figures/` and add a `figure`
+  environment with `\caption` and a `\label{fig:...}`. Numbering follows position
+  automatically. The `fig-NN-` filename prefix records original order and is not
+  what determines the printed number.
+- Verify a change with `latexmk -pdf main.tex`; the build is currently clean with zero
+  undefined references and zero overfull boxes. Keep it that way.
 
-When it does start, the intended shape:
+## Known conversion caveat
 
-```
-faculty/main.tex, sections/*.tex, figures/*.png
-students/main.tex, ...
-```
-
-with `latexmk -pdf` producing the PDF, LaTeX `\label`/`\ref` replacing manual figure numbering, and the `.docx` moved to an `archive/` directory rather than deleted. `.gitignore` already covers LaTeX build artifacts.
-
-Do not begin this migration unless asked — it is a decision the user is still weighing, and a half-migrated manual is worse than either endpoint.
+The `.tex` was generated from the `.docx` by pairing images and captions in document
+order. Word anchors floating images independently of the text flow, so a pair placed
+side by side can appear in the XML in the opposite order to how it reads. Exactly one
+such pair was found and corrected (Figs. 3 and 4); every other figure was checked
+against the released PDF and matches. If a figure ever looks wrong for its caption,
+this is the reason — compare against `For Faculty/*.pdf`.
 
 ## Committing
 
-- Describe the documentation change, not the file operation: `faculty: document Course Analytics hidden by default`, not `update docx`.
-- Never commit a content change to the `.docx` without the re-exported `.pdf` alongside it.
+- Describe the documentation change, not the file operation: `faculty: document Course
+  Analytics hidden by default`, not `update tex`.
+- Do not commit `faculty/main.pdf` or `latexmk` artifacts; `.gitignore` covers them.

@@ -8,7 +8,12 @@ ehthumbs.db
 Desktop.ini
 .DS_Store
 
-# LaTeX build artifacts (for the planned migration)
+# Built PDF — regenerate with `latexmk -pdf main.tex`.
+# The released copy lives in "For Faculty/".
+faculty/main.pdf
+students/main.pdf
+
+# LaTeX build artifacts
 *.aux
 *.bbl
 *.blg

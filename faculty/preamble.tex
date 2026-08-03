@@ -1,0 +1,76 @@
+% ---------------------------------------------------------------------------
+% Preamble — page geometry, fonts, and the look of the manual.
+% Change presentation here; change wording in sections/.
+%
+% Deliberately depends only on packages that ship with every TeX distribution
+% (base LaTeX + psnfss + graphics + hyperref + etoolbox), so the manual builds
+% on a minimal install with nothing to download. That is why the page layout
+% and captions are set by hand below instead of via geometry/caption/titlesec.
+% ---------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}          % Times — matches the original Word document
+\usepackage{graphicx}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+% --- page layout: US Letter, 1in margins ----------------------------------
+\setlength{\oddsidemargin}{0in}      % + 1in built-in offset
+\setlength{\evensidemargin}{0in}
+\setlength{\textwidth}{6.5in}
+\setlength{\topmargin}{0in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{8.7in}
+\setlength{\footskip}{0.4in}
+\pagestyle{plain}                    % centred page number in the footer
+
+% --- body text is indented relative to the headings, as in the original ---
+\newlength{\bodyindent}
+\setlength{\bodyindent}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+
+% Long unbreakable UI names ("Update Course Details") occasionally overrun a
+% justified line; a little emergency stretch avoids it without \sloppy.
+\setlength{\emergencystretch}{2em}
+
+\makeatletter
+
+% Headings sit flush left; \leftskip0pt in the style argument keeps them out
+% of the body indent that main.tex switches on.
+\renewcommand\section{\@startsection{section}{1}{0pt}%
+  {-1.6em \@plus -0.3em \@minus -0.2em}{0.8em \@plus 0.2em}%
+  {\leftskip0pt\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}%
+  {-1.2em \@plus -0.3em \@minus -0.2em}{0.6em \@plus 0.2em}%
+  {\leftskip0pt\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\bodyindent}%
+  {-1.0em \@plus -0.2em}{0.4em \@plus 0.1em}%
+  {\leftskip0pt\normalfont\normalsize\bfseries}}
+
+% --- figure captions: "Fig. 12.  Navigation Tab", centred and small -------
+\renewcommand{\figurename}{Fig.}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\small #1.\hskip 0.6em #2}%
+  \ifdim\wd\@tempboxa >\hsize
+    {\small\begin{center}#1.\hskip 0.6em #2\end{center}}%
+  \else
+    \global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+
+\makeatother
+
+% Cross-reference to a figure: renders as "Fig. 12".
+% Always use this instead of writing a figure number by hand.
+\newcommand{\figref}[1]{\figurename~\ref{#1}}
+
+% Floats opt out of the body indent so they stay properly centred.
+\AtBeginEnvironment{figure}{\setlength{\leftskip}{0pt}}
+
+\renewcommand{\contentsname}{Contents}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}

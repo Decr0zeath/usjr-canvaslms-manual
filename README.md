@@ -6,10 +6,14 @@ This repository holds the source and released copies of the manuals so revisions
 
 ## Manuals
 
-| Manual | Status | Format |
+| Manual | Status | Source |
 | --- | --- | --- |
-| [For Faculty](./For%20Faculty) | Released — 36 pages, 70 figures | `.docx` (source), `.pdf` (distribution) |
+| [For Faculty](./faculty) | Released — 73 figures | LaTeX (`faculty/`) |
 | [For Students](./For%20Students) | In progress | — |
+
+The faculty manual is authored in **LaTeX** under [`faculty/`](./faculty). The
+original Word document and its released PDF are kept in
+[`For Faculty/`](./For%20Faculty) as the record of version 1.0.
 
 ### For Faculty — *USJ-R Canvas LMS Simple Manual*
 
@@ -33,19 +37,41 @@ Two institution-specific notes the manual makes clear, since they differ from st
 
 Not yet written. The intended scope is the student-side counterpart: finding courses, submitting assignments, taking quizzes, reading feedback and grades, and using the calendar and Inbox.
 
-## Planned: migration to LaTeX
+## Building
 
-The faculty manual is currently authored in Word. The plan is to move authoring to **LaTeX**, with the `.docx` retired to a historical copy and the PDF becoming a build artifact.
+Requires any TeX distribution (TeX Live, MiKTeX, MacTeX). The preamble deliberately
+sticks to packages that ship with every distribution, so there is nothing to install.
 
-Motivation: meaningful diffs in review, consistent cross-references and figure numbering (the manual already carries 70 numbered figures), and a reproducible build instead of a manual "Save as PDF" step.
+```sh
+cd faculty
+latexmk -pdf main.tex     # produces main.pdf
+latexmk -C                # remove build artifacts
+```
 
-This has not started — the `.docx` remains the source of truth until it does. See [CLAUDE.md](./CLAUDE.md) for the proposed layout and conventions.
+`faculty/main.pdf` is a build output and is not committed.
+
+Layout:
+
+```
+faculty/
+  main.tex          document skeleton and \input order
+  preamble.tex      page geometry, fonts, caption and heading styles
+  sections/*.tex    one file per chapter — the prose lives here
+  figures/*.png     73 numbered figures, plus the two institutional seals
+```
 
 ## Contributing
 
-- Keep the `.docx` and `.pdf` in step — a content change means re-exporting the PDF in the same commit.
-- Screenshots must have student names and other personal data redacted **before** the image is inserted, so the redaction is part of the pixels. Never draw a shape over live text in the PDF.
-- Describe *what changed in the manual* in commit messages (e.g. "faculty: document Course Analytics being hidden by default"), not just "update docx".
+- **Edit the `.tex` files**, not the `.docx`. The Word document is the frozen v1.0 record.
+- **Never write a figure number by hand.** Use `\figref{fig:some-label}`, which renders
+  as "Fig. 12" and renumbers itself. Figures are numbered by position, so inserting one
+  mid-chapter silently shifts every number after it — this is exactly what the move to
+  LaTeX was for.
+- Screenshots must have student names and other personal data redacted **before** the
+  image is inserted, so the redaction is part of the pixels. Never draw a shape over
+  live text.
+- Describe *what changed in the manual* in commit messages (e.g. "faculty: document
+  Course Analytics being hidden by default"), not just "update tex".
 
 ## Scope and accuracy
 
