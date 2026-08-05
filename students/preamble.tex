@@ -1,0 +1,119 @@
+% ---------------------------------------------------------------------------
+% Preamble — page geometry, fonts, and the look of the manual.
+% Change presentation here; change wording in sections/.
+%
+% This is deliberately identical to faculty/preamble.tex so the two manuals are
+% typographically the same document. If you change one, change both.
+%
+% ENGINE: pdfLaTeX. The manual is set in Linux Libertine, which ships as a
+% LaTeX package (`libertine`) rather than as a system font, so nothing has to
+% be installed on the machine for this to build. .latexmkrc selects the engine,
+% so plain `latexmk main.tex` works.
+%
+% Sizes follow the faculty manual, which took them from the original Word file:
+%   body 12pt · section 20pt bold · subsection 16pt bold
+%   sub-subheading 14pt bold · figure caption 10pt
+% ---------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+% Linux Libertine throughout — body text, headings and captions alike.
+%
+% The `libertine` package carries the fonts itself, so there is no system-font
+% dependency and no fontspec. It supplies genuine Bold, Italic and Bold Italic
+% faces, which matters because this manual bolds every Canvas UI name; nothing
+% here is a synthesised variant.
+%
+% T1 encoding is what gives the 8-bit accented glyphs and proper hyphenation of
+% words containing them. Keep it: the OT1 default would break both.
+\usepackage{libertine}
+
+% --- page layout: US Letter, 1in margins ----------------------------------
+\setlength{\oddsidemargin}{0in}      % + 1in built-in offset
+\setlength{\evensidemargin}{0in}
+\setlength{\textwidth}{6.5in}
+\setlength{\topmargin}{0in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{8.7in}
+\setlength{\footskip}{0.4in}
+\pagestyle{plain}                    % centred page number in the footer
+
+% --- line spacing ----------------------------------------------------------
+% 1.15 line spacing, matching the faculty manual and the original Word file.
+% LaTeX's default leading is already 1.2x the type size, which is what Word
+% calls "single", so \linespread{1.15} is the direct equivalent of Word's 1.15.
+% Done with a bare \linespread rather than setspace to avoid another dependency.
+\linespread{1.15}
+
+% --- body text is indented relative to the headings, as in the original ---
+\newlength{\bodyindent}
+\setlength{\bodyindent}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+
+% Long unbreakable UI names ("Submit Assignment") occasionally overrun a
+% justified line; a little emergency stretch avoids it without \sloppy.
+\setlength{\emergencystretch}{2em}
+
+% --- heading and caption sizes, taken from the Word styles -----------------
+\newcommand{\sectionsize}{\fontsize{20}{24}\selectfont}
+\newcommand{\subsectionsize}{\fontsize{16}{19}\selectfont}
+\newcommand{\subsubsectionsize}{\fontsize{14}{17}\selectfont}
+\newcommand{\captionsize}{\fontsize{10}{12}\selectfont}
+
+\makeatletter
+
+% Headings sit flush left; \leftskip0pt in the style argument keeps them out
+% of the body indent that main.tex switches on.
+\renewcommand\section{\@startsection{section}{1}{0pt}%
+  {-1.6em \@plus -0.3em \@minus -0.2em}{0.8em \@plus 0.2em}%
+  {\leftskip0pt\normalfont\sectionsize\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}%
+  {-1.2em \@plus -0.3em \@minus -0.2em}{0.6em \@plus 0.2em}%
+  {\leftskip0pt\normalfont\subsectionsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\bodyindent}%
+  {-1.0em \@plus -0.2em}{0.4em \@plus 0.1em}%
+  {\leftskip0pt\normalfont\subsubsectionsize\bfseries}}
+
+% --- figure captions: "Fig. 12.  Dashboard", centred, 10pt ----------------
+\renewcommand{\figurename}{Fig.}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\captionsize #1.\hskip 0.6em #2}%
+  \ifdim\wd\@tempboxa >\hsize
+    {\captionsize\begin{center}#1.\hskip 0.6em #2\end{center}}%
+  \else
+    \global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+
+\makeatother
+
+% --- long URLs -------------------------------------------------------------
+% Canvas links are long and have few natural break points, so permit a break
+% after any character; without this they overrun the margin. \urlstyle{same}
+% keeps them in the body font rather than typewriter, as in the original.
+\makeatletter
+\g@addto@macro\UrlBreaks{%
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m%
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\-}
+\makeatother
+\urlstyle{same}
+
+% Cross-reference to a figure: renders as "Fig. 12".
+% Always use this instead of writing a figure number by hand.
+\newcommand{\figref}[1]{\figurename~\ref{#1}}
+
+% Floats opt out of the body indent so they stay properly centred.
+\AtBeginEnvironment{figure}{\setlength{\leftskip}{0pt}}
+
+\renewcommand{\contentsname}{Contents}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}

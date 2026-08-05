@@ -16,9 +16,21 @@ faculty/        LaTeX source — the manual is authored here
   preamble.tex    geometry, fonts, caption and heading styles
   sections/       01-introduction.tex … 06-final-reminders.tex
   figures/        fig-NN-<slug>.png, plus seal-usjr.png / seal-scs.png
+students/       LaTeX source — the student manual, same structure
+  sections/       01-introduction.tex … 08-final-reminders.tex
+  figures/        README.md only so far — screenshots not yet captured
 (original) For Faculty/   frozen v1.0 Word document and its released PDF
-For Students/   (in progress — empty)
+For Students/   released student PDFs (none yet); source is in students/
 ```
+
+`students/preamble.tex` is a deliberate copy of `faculty/preamble.tex` rather than a
+shared file, so each manual builds standalone. **Change one, change both.**
+
+The student manual is a draft: the prose is complete and builds clean, but every
+screenshot is still outstanding. Slots are marked `% FIGURE:` in the sections with a
+description of the shot needed; there are no `\includegraphics` calls yet, which is why
+the build has no undefined references. Two `% TODO:` markers in chapter 8 flag the
+support contact and author credit, which need confirming with the institution.
 
 ## Source of truth
 
@@ -49,7 +61,9 @@ These differ from stock Canvas behavior. Do not "correct" them toward the generi
 - Faculty **cannot create courses**. Courses are provisioned centrally from SIS teaching-load and enrollment data. Faculty customize content and settings only.
 - The Canvas Gradebook is a **reference tool**. Final grades are computed and submitted via the institution's official Excel grading sheet.
 - **Course Analytics is hidden by default** and must be enabled per course under Settings → Navigation.
-- All faculty are enrolled in **Growing with Canvas** (`usjr.instructure.com/courses/106`); this manual is a companion to it, not a replacement.
+- All faculty are enrolled in **Growing with Canvas** (`usjr.instructure.com/courses/106`); the faculty manual is a companion to it, not a replacement.
+- All students are enrolled in **Passport to Canvas** (`usjr.instructure.com/courses/107`), the student counterpart; the student manual companions it the same way.
+- **Students do not self-enroll either.** Enrollment follows SIS registration. A missing course means it is unfavorited, unpublished by the instructor, in a future term, not yet synced, or not in the official load — in that order of likelihood.
 
 ## Writing conventions
 

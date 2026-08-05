@@ -9,7 +9,7 @@ This repository holds the source and released copies of the manuals so revisions
 | Manual | Status | Source |
 | --- | --- | --- |
 | [For Faculty](./faculty) | Released — 73 figures | LaTeX (`faculty/`) |
-| [For Students](./For%20Students) | In progress | — |
+| [For Students](./students) | Draft — text complete, awaiting screenshots | LaTeX (`students/`) |
 
 The faculty manual is authored in **LaTeX** under [`faculty/`](./faculty). The
 original Word document and its released PDF are kept in
@@ -33,9 +33,27 @@ Two institution-specific notes the manual makes clear, since they differ from st
 - **Faculty do not create courses.** Courses are provisioned centrally from SIS teaching-load and enrollment data. If a course is missing from the Dashboard, verify the load in SIS first, then contact an LMS administrator.
 - **The Canvas Gradebook is a reference tool, not the system of record.** Final grades are computed and submitted through the official institutional Excel grading sheet.
 
-### For Students
+### For Students — *USJ-R Canvas LMS Simple Manual*
 
-Not yet written. The intended scope is the student-side counterpart: finding courses, submitting assignments, taking quizzes, reading feedback and grades, and using the calendar and Inbox.
+The student-side counterpart, authored in LaTeX under [`students/`](./students). It is a companion to the **Passport to Canvas** course (`usjr.instructure.com/courses/107`), which all students are enrolled in, in the same way the faculty manual companions **Growing with Canvas**.
+
+**Status: draft.** The text is complete and builds cleanly at 24 pages; the screenshots have not been captured yet. Places where a figure belongs are marked with `% FIGURE:` comments in the source — see [`students/figures/README.md`](./students/figures/README.md).
+
+Contents:
+
+1. **Introduction** — access, scope, browser and account basics
+2. **Account Settings and Notifications** — time zone, contact methods, notification preferences, the Canvas Student mobile app
+3. **Navigation and Course Content** — global navigation, Dashboard, finding courses, Modules, Pages/Files/Syllabus, access after the term
+4. **Assignments, Quizzes, and Submissions** — due vs. availability dates, submitting, confirming receipt, rubrics, quizzes, group work
+5. **Communication and Collaboration** — announcements, discussions, Inbox, calendar, groups, Conferences (BigBlueButton)
+6. **Grades and Feedback** — reading grades and feedback, hidden grades, what-if scores, official grades
+7. **Troubleshooting** — missing courses, failed submissions, interrupted quizzes, conference audio, notifications
+8. **Final Reminders** — checklist, support routing, scope
+
+Institution-specific notes it makes clear, since they differ from stock Canvas:
+
+- **Students do not self-enroll.** Enrollment flows from SIS registration; a missing course is a registration or publishing matter, not a Canvas fault.
+- **The Canvas Total is indicative only.** Official final grades are computed on the institution's Excel grading sheet and released through official channels.
 
 ## Building
 

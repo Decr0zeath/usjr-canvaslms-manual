@@ -1,0 +1,44 @@
+% ===========================================================================
+% USJ-R Canvas LMS Simple Manual — For Students
+%
+% Engine: pdfLaTeX — Linux Libertine comes from the `libertine` package.
+% Build:  latexmk main.tex           (.latexmkrc selects pdfLaTeX)
+% Clean:  latexmk -C
+%
+% Edit prose in sections/*.tex. Edit presentation in preamble.tex.
+% Never hard-code a figure number — use \figref{fig:...}.
+%
+% Screenshots are still being captured. Places where one belongs are marked
+% with a "% FIGURE:" comment describing the shot needed; see figures/README.md.
+% ===========================================================================
+\documentclass[12pt,letterpaper]{article}
+
+\input{preamble}
+
+\title{USJ-R Canvas LMS Simple Manual --- For Students}
+\author{University of San Jose--Recoletos}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE USJ-R Canvas LMS Simple Manual}\\[0.4em]
+  {\large For Students}
+\end{center}
+\vspace{1.5em}
+
+\tableofcontents
+\newpage
+
+% Running text is indented; headings and floats reset this themselves.
+\setlength{\leftskip}{\bodyindent}
+
+\input{sections/01-introduction}
+\input{sections/02-account-settings-and-notifications}
+\input{sections/03-navigation-and-course-content}
+\input{sections/04-assignments-quizzes-and-submissions}
+\input{sections/05-communication-and-collaboration}
+\input{sections/06-grades-and-feedback}
+\input{sections/07-troubleshooting}
+\input{sections/08-final-reminders}
+
+\end{document}

@@ -1,13 +1,21 @@
-# For Students — in progress
+# For Students — released copies
 
-The student-side manual for the USJ-R Canvas LMS has not been written yet.
+The student manual is **authored in LaTeX** under [`students/`](../students).
+Edit the source there, not anything in this folder.
 
-Intended scope, mirroring the [faculty manual](../For%20Faculty):
+This folder holds released PDFs of the student manual, the way
+[`(original) For Faculty/`](../%28original%29%20For%20Faculty) holds the released
+faculty document. Nothing has been released yet — the manual is still a draft
+awaiting screenshots.
 
-- Finding and accessing courses (Dashboard, Courses tab, favoriting)
-- Navigating a course — modules, pages, syllabus, files
-- Submitting assignments and taking quizzes
-- Reading feedback, rubrics, and grades
-- Announcements, Inbox/Conversations, and the calendar
+Build the current draft with:
 
-Screenshots for this manual must be captured from a student account and have all personal data redacted in the image before insertion — see [CLAUDE.md](../CLAUDE.md).
+```sh
+cd students
+latexmk main.tex        # or: pdflatex -interaction=nonstopmode main.tex, 3x
+```
+
+Screenshots must be captured from a student account and have all personal data
+redacted **in the image** before insertion — see
+[`students/figures/README.md`](../students/figures/README.md) and
+[CLAUDE.md](../CLAUDE.md).
