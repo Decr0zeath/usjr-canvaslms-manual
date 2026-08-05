@@ -2,32 +2,31 @@
 % Preamble — page geometry, fonts, and the look of the manual.
 % Change presentation here; change wording in sections/.
 %
-% ENGINE: XeLaTeX (not pdfLaTeX). The manual is set in Cambria Math, which is
-% an OpenType/TrueType system font, so it needs XeLaTeX + fontspec to reach it.
-% .latexmkrc selects the right engine, so plain `latexmk main.tex` works.
+% ENGINE: pdfLaTeX. The manual is set in Linux Libertine, which ships as a
+% LaTeX package (`libertine`) rather than as a system font, so nothing has to
+% be installed on the machine for this to build. .latexmkrc selects the engine,
+% so plain `latexmk main.tex` works.
 %
 % Sizes below follow the original Word document:
 %   body 12pt · section 20pt bold · subsection 16pt bold
 %   sub-subheading 14pt bold · figure caption 10pt
 % ---------------------------------------------------------------------------
 
-\usepackage{fontspec}
+\usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{etoolbox}
 \usepackage[hidelinks]{hyperref}
 
-% Cambria Math for the body text.
+% Linux Libertine throughout — body text, headings and captions alike.
 %
-% "Cambria Math" ships exactly one face (Regular) — it has no bold or italic.
-% Left on its own, XeLaTeX would synthesise a smeared fake bold, which this
-% manual would show off badly since every Canvas UI name is bold. So upright
-% text is Cambria Math and the other three faces come from Cambria, whose text
-% glyphs are the same design. The join is invisible; the bold is real.
-\setmainfont{Cambria Math}[
-  BoldFont       = Cambria Bold,
-  ItalicFont     = Cambria Italic,
-  BoldItalicFont = Cambria Bold Italic,
-]
+% The `libertine` package carries the fonts itself, so there is no system-font
+% dependency and no fontspec. It supplies genuine Bold, Italic and Bold Italic
+% faces, which matters because this manual bolds every Canvas UI name; nothing
+% here is a synthesised variant.
+%
+% T1 encoding is what gives the 8-bit accented glyphs and proper hyphenation of
+% words containing them. Keep it: the OT1 default would break both.
+\usepackage{libertine}
 
 % --- page layout: US Letter, 1in margins ----------------------------------
 \setlength{\oddsidemargin}{0in}      % + 1in built-in offset
@@ -39,6 +38,13 @@
 \setlength{\textheight}{8.7in}
 \setlength{\footskip}{0.4in}
 \pagestyle{plain}                    % centred page number in the footer
+
+% --- line spacing ----------------------------------------------------------
+% 1.15 line spacing, matching the original Word document. LaTeX's default
+% leading is already 1.2x the type size, which is what Word calls "single", so
+% \linespread{1.15} is the direct equivalent of Word's 1.15 setting. Done with
+% a bare \linespread rather than setspace to avoid another dependency.
+\linespread{1.15}
 
 % --- body text is indented relative to the headings, as in the original ---
 \newlength{\bodyindent}

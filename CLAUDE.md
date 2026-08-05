@@ -28,7 +28,16 @@ there is no converter in the repo and re-deriving the `.tex` from it would disca
 hand edits.
 
 `faculty/main.pdf` is a build output and is gitignored. Build with
-`cd faculty && latexmk main.tex` (XeLaTeX, selected by `.latexmkrc`).
+`cd faculty && latexmk main.tex` (pdfLaTeX, selected by `.latexmkrc`).
+
+**On this machine `latexmk` does not run** — it is a Perl script and Perl is not
+installed. MiKTeX is also not on `PATH`; it lives at `D:\MiKTeX\miktex\bin\x64`.
+Build directly instead, three passes for the TOC and cross-references:
+
+```sh
+PATH="/d/MiKTeX/miktex/bin/x64:$PATH"
+cd faculty && pdflatex -interaction=nonstopmode main.tex   # x3
+```
 
 To answer a question about what the manual says, grep `faculty/sections/` — it is plain
 text now, so read it directly rather than opening the PDF.
@@ -62,26 +71,33 @@ Before committing any new figure, confirm the redaction survives being copied ou
 
 ## LaTeX conventions
 
-- **XeLaTeX, not pdfLaTeX.** The manual is set in **Cambria Math**, a system-installed
-  OpenType font, which only XeLaTeX + `fontspec` can reach. `.latexmkrc` sets
-  `$pdf_mode = 5` so plain `latexmk` picks the right engine. Do not switch back to
-  pdfLaTeX — the font is the whole point.
-- **Cambria Math has only one face.** It ships Regular with no bold and no italic, so
-  `\setmainfont` maps `BoldFont`/`ItalicFont`/`BoldItalicFont` onto **Cambria**, whose
-  text glyphs are the same design. Do not remove those options: without them XeLaTeX
-  synthesises a smeared fake bold, and this manual bolds every Canvas UI name. If you
-  change the main font, check the log lists real files for `'bold'` and `'italic'`
-  rather than a faked variant.
+- **pdfLaTeX, not XeLaTeX.** Both manuals are set in **Linux Libertine**, loaded with
+  `\usepackage[T1]{fontenc}` + `\usepackage{libertine}`. The font ships inside the
+  `libertine` TeX package, so there is **no system-font dependency** — this is why the
+  engine is plain pdfLaTeX and there is no `fontspec`. `.latexmkrc` sets `$pdf_mode = 1`.
+  (It was XeLaTeX + Cambria Math until the font change; that is why older comments and
+  commits mention XeLaTeX.)
+- **Keep the T1 encoding.** `[T1]{fontenc}` is what selects the 8-bit Libertine faces
+  and hyphenates accented words correctly; the OT1 default would break both. The
+  package supplies real Bold, Italic and Bold Italic, which matters because this manual
+  bolds every Canvas UI name. After a font change, check the log shows
+  `T1/LinuxLibertineT-TLF` in `b/n` and `m/it` rather than a substituted shape.
+- **Body text is ASCII.** Only comments contain non-ASCII characters. Keep it that way —
+  write `--`, `` ` ``/`'` quotes and `$\rightarrow$` rather than pasting Unicode
+  en-dashes, curly quotes or arrows, which pdfLaTeX will reject.
 - **Sizes** live in `preamble.tex` as `\sectionsize`, `\subsectionsize`,
   `\subsubsectionsize` and `\captionsize`: body 12pt, section 20pt bold, subsection
   16pt bold, sub-subheading 14pt bold, figure caption 10pt. All but the section weight
   were read from the original docx style definitions rather than estimated.
-- **Otherwise, base packages only.** Beyond `fontspec`, `preamble.tex` uses only
+  **Line spacing is 1.15** via a bare `\linespread{1.15}`, matching the original Word
+  document — LaTeX's default leading is already what Word calls "single".
+- **Otherwise, base packages only.** `preamble.tex` uses only `fontenc`, `libertine`,
   `graphicx`, `etoolbox` and `hyperref`. That is why headings, captions and page
-  geometry are hand-rolled rather than using `titlesec`/`caption`/`geometry`. Do not add
-  a package dependency to solve a formatting problem without a strong reason — the local
-  MiKTeX here cannot install packages (its package-manager config is broken), so an
-  extra dependency will simply fail to build.
+  geometry are hand-rolled rather than using `titlesec`/`caption`/`geometry`, and why
+  the 1.15 spacing is a `\linespread` rather than `setspace`. Do not add a package
+  dependency to solve a formatting problem without a strong reason — installing new
+  packages on the local MiKTeX is unreliable, so an extra dependency may simply fail
+  to build.
 - **Long URLs** need the `\UrlBreaks` extension in `preamble.tex` to break at all;
   Canvas links have few natural break points and will otherwise run into the margin.
   Write them as `\url{...}`, not `\href{url}{url}`.
@@ -95,8 +111,10 @@ Before committing any new figure, confirm the redaction survives being copied ou
   environment with `\caption` and a `\label{fig:...}`. Numbering follows position
   automatically. The `fig-NN-` filename prefix records original order and is not
   what determines the printed number.
-- Verify a change with `latexmk main.tex`; the build is currently clean with zero
-  undefined references and zero overfull boxes. Keep it that way.
+- Verify a change by rebuilding; the build is currently clean with zero undefined
+  references and zero overfull boxes. Keep it that way. There are 3 underfull hboxes,
+  all of them long `\url{}` lines in chapter 6 — cosmetic, and inherent to breaking a
+  URL that has no natural break points.
 
 ## Known conversion caveat
 

@@ -1,4 +1,4 @@
-# The manual is set in CMU Concrete, a system-installed OpenType font, so it
-# must be built with XeLaTeX. This makes plain `latexmk main.tex` do the right
-# thing; no -pdfxe flag needed.
-$pdf_mode = 5;
+# The manual is set in Linux Libertine via the `libertine` package, which the
+# TeX distribution carries itself — no system font, so no XeLaTeX. Build with
+# pdfLaTeX. This makes plain `latexmk main.tex` do the right thing.
+$pdf_mode = 1;

@@ -39,25 +39,33 @@ Not yet written. The intended scope is the student-side counterpart: finding cou
 
 ## Building
 
-Requires a TeX distribution (TeX Live, MiKTeX, MacTeX) and the **Cambria** and
-**Cambria Math** fonts installed on the system. Both ship with Windows and with
-Microsoft Office; on Linux or macOS without Office they must be installed
-separately, or the `\setmainfont` line in `preamble.tex` swapped for a local font.
+Requires a TeX distribution (TeX Live, MiKTeX, MacTeX) with the `libertine`
+package, which is part of every full installation. **No system fonts need to be
+installed** — Linux Libertine is carried by the package itself, so the manuals
+build identically on Windows, macOS and Linux.
 
-The document is built with **XeLaTeX**, which is what reaches a system font.
-`faculty/.latexmkrc` selects the engine, so no flag is needed:
+The document is built with **pdfLaTeX**. `faculty/.latexmkrc` selects the engine,
+so no flag is needed:
 
 ```sh
 cd faculty
-latexmk main.tex          # produces main.pdf via XeLaTeX
+latexmk main.tex          # produces main.pdf via pdfLaTeX
 latexmk -C                # remove build artifacts
 ```
 
-Apart from `fontspec`, the preamble sticks to packages that ship with every
-distribution, so there is otherwise nothing to install.
+`latexmk` is a Perl script. Without Perl installed, run pdfLaTeX directly instead
+— three passes, so the table of contents and figure cross-references resolve:
 
-Typography: body 12pt, section 20pt bold, subsection 16pt bold,
-sub-subheading 14pt bold, figure captions 10pt — set in Cambria Math.
+```sh
+cd faculty
+pdflatex -interaction=nonstopmode main.tex   # repeat 3x
+```
+
+The preamble sticks to packages that ship with every distribution, so there is
+nothing else to install.
+
+Typography: Linux Libertine throughout, body 12pt, section 20pt bold, subsection
+16pt bold, sub-subheading 14pt bold, figure captions 10pt, 1.15 line spacing.
 
 `faculty/main.pdf` is a build output and is not committed.
 
