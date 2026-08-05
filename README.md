@@ -37,18 +37,23 @@ Two institution-specific notes the manual makes clear, since they differ from st
 
 The student-side counterpart, authored in LaTeX under [`students/`](./students). It is a companion to the **Passport to Canvas** course (`usjr.instructure.com/courses/107`), which all students are enrolled in, in the same way the faculty manual companions **Growing with Canvas**.
 
-**Status: draft.** The text is complete and builds cleanly at 24 pages; the screenshots have not been captured yet. Places where a figure belongs are marked with `% FIGURE:` comments in the source — see [`students/figures/README.md`](./students/figures/README.md).
+**Status: draft.** The text is complete and builds cleanly at 59 pages; the screenshots have not been captured yet. All 84 figure slots carry a **placeholder** — a framed, numbered, captioned box describing the shot needed — so the document builds and cross-references resolve before any image exists, and nothing renumbers when one is swapped in. See [`students/figures/README.md`](./students/figures/README.md).
 
-Contents:
+**Chapters 2–10 follow the nine modules of Passport to Canvas, in order**, so the manual and the course can be used side by side. Chapters 1 and 11 have no counterpart in the course.
 
-1. **Introduction** — access, scope, browser and account basics
-2. **Account Settings and Notifications** — time zone, contact methods, notification preferences, the Canvas Student mobile app
-3. **Navigation and Course Content** — global navigation, Dashboard, finding courses, Modules, Pages/Files/Syllabus, access after the term
-4. **Assignments, Quizzes, and Submissions** — due vs. availability dates, submitting, confirming receipt, rubrics, quizzes, group work
-5. **Communication and Collaboration** — announcements, discussions, Inbox, calendar, groups, Conferences (BigBlueButton)
-6. **Grades and Feedback** — reading grades and feedback, hidden grades, what-if scores, official grades
-7. **Troubleshooting** — missing courses, failed submissions, interrupted quizzes, conference audio, notifications
-8. **Final Reminders** — checklist, support routing, scope
+| Chapter | Passport module |
+| --- | --- |
+| 1. **Introduction** — access, scope, how enrollment works | — |
+| 2. **Global Navigation** — dashboard views, course cards, to-dos, all courses, favoriting, contact methods, time zone, notification preferences, personal files, reporting a problem, Canvas Guides | 1 |
+| 3. **Communication Tools** — messaging, reading messages, calendars, personal events, Scheduler appointments, announcements, observer pairing codes | 2 |
+| 4. **Navigating a Course** — home pages, course stream, syllabus, grades, custom navigation, modules and their locks | 3 |
+| 5. **Assignments** — viewing, file upload, text entry, website URL, media, confirming a submission, rubrics, due dates, peer reviews, cloud and group assignments | 4 |
+| 6. **Quizzes** — opening, details, locking, time limits, tools, submitting, retaking, results — for both Classic and **New Quizzes** | 5 |
+| 7. **Discussions** — settings, index, replying, images, attachments | 6 |
+| 8. **Grades and Feedback** — grades, comments, rubric results, annotations, hidden grades, what-if scores, official grades | 7 |
+| 9. **Peer Interactions** — groups, group space, Google and O365 collaborations, Conferences (BigBlueButton) | 8 |
+| 10. **The Canvas Student App** — install, dashboard, settings, assignments, quizzes, discussions, grades | 9 |
+| 11. **Support and Troubleshooting** — missing courses, failed submissions, interrupted quizzes, conference audio, notifications, support routing | — |
 
 Institution-specific notes it makes clear, since they differ from stock Canvas:
 

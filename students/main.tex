@@ -10,15 +10,48 @@
 % Anything student-only belongs below the \input line, not in the shared file.
 % Never hard-code a figure number — use \figref{fig:...}.
 %
-% Screenshots are still being captured. Places where one belongs are marked
-% with a "% FIGURE:" comment describing the shot needed; see figures/README.md.
+% CHAPTER ORDER follows the "Passport to Canvas" course (courses/107):
+% chapters 2-10 are its nine modules, in order. Chapter 1 introduces the
+% manual and chapter 11 covers support, neither of which is a Passport module.
 % ===========================================================================
 \documentclass[12pt,letterpaper]{article}
 
 \input{../shared/preamble}
 
-\title{USJ-R Canvas LMS Simple Manual --- For Students}
-\author{University of San Jose--Recoletos}
+% --- figure placeholders (drafting aid, student manual only) ---------------
+%
+% Screenshots have not been captured yet. \figplaceholder draws a framed box
+% describing the shot needed, so the document builds, numbers its figures, and
+% cross-references resolve before any image exists.
+%
+%   \figplaceholder{fig:label}{Caption as it will print}{What to capture}
+%
+% To replace one with a real screenshot, swap it for the usual environment:
+%
+%   \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.85\linewidth]{figures/fig-NN-slug.png}
+%     \caption{Caption as it will print}
+%     \label{fig:label}
+%   \end{figure}
+%
+% Numbering follows position in the document, so nothing needs renumbering.
+% This macro can be deleted once every placeholder is gone.
+\newcommand{\figplaceholder}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \setlength{\fboxsep}{0pt}%
+    \fbox{\parbox[c][1.35in][c]{0.88\linewidth}{%
+      \centering
+      {\captionsize\ttfamily [ FIGURE PLACEHOLDER ]}\\[0.6em]
+      {\captionsize\itshape #3\par}}}%
+    \caption{#2}%
+    \label{#1}%
+  \end{figure}}
+
+% Placeholders are numerous and small, so more of them can queue up unplaced
+% than LaTeX's default 18 float slots allow.
+\extrafloats{200}
 
 \begin{document}
 
@@ -35,12 +68,15 @@
 \setlength{\leftskip}{\bodyindent}
 
 \input{sections/01-introduction}
-\input{sections/02-account-settings-and-notifications}
-\input{sections/03-navigation-and-course-content}
-\input{sections/04-assignments-quizzes-and-submissions}
-\input{sections/05-communication-and-collaboration}
-\input{sections/06-grades-and-feedback}
-\input{sections/07-troubleshooting}
-\input{sections/08-final-reminders}
+\input{sections/02-global-navigation}
+\input{sections/03-communication-tools}
+\input{sections/04-navigating-a-course}
+\input{sections/05-assignments}
+\input{sections/06-quizzes}
+\input{sections/07-discussions}
+\input{sections/08-grades-and-feedback}
+\input{sections/09-peer-interactions}
+\input{sections/10-student-app}
+\input{sections/11-support-and-troubleshooting}
 
 \end{document}

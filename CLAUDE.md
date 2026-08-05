@@ -18,8 +18,8 @@ faculty/        LaTeX source — the faculty manual is authored here
   sections/       01-introduction.tex … 06-final-reminders.tex
   figures/        fig-NN-<slug>.png, plus seal-usjr.png / seal-scs.png
 students/       LaTeX source — the student manual, same structure
-  main.tex        skeleton, \input order, title and TOC
-  sections/       01-introduction.tex … 08-final-reminders.tex
+  main.tex        skeleton, \input order, \figplaceholder macro, title and TOC
+  sections/       01-introduction.tex … 11-support-and-troubleshooting.tex
   figures/        README.md only so far — screenshots not yet captured
 (original) For Faculty/   frozen v1.0 Word document and its released PDF
 For Students/   released student PDFs (none yet); source is in students/
@@ -36,11 +36,22 @@ root. The `figures/` paths already impose the same requirement.
 Anything that must differ between the two belongs in that manual's `main.tex`, after the
 `\input` line — not in the shared file.
 
-The student manual is a draft: the prose is complete and builds clean, but every
-screenshot is still outstanding. Slots are marked `% FIGURE:` in the sections with a
-description of the shot needed; there are no `\includegraphics` calls yet, which is why
-the build has no undefined references. Two `% TODO:` markers in chapter 8 flag the
-support contact and author credit, which need confirming with the institution.
+**The student manual's chapters 2--10 follow the nine modules of Passport to Canvas, in
+order**, so a student can read the matching chapter alongside the course. Chapter 1
+(introduction) and chapter 11 (support and troubleshooting) have no counterpart there.
+Keep that mapping when adding or reordering material — it is the manual's organising
+principle, and each chapter states its module in an `\emph{Follows ...}` line.
+
+The manual is a draft: the prose is complete and builds clean, but every screenshot is
+still outstanding. All 84 figure slots use `\figplaceholder{label}{caption}{shot needed}`,
+defined in `students/main.tex`, which draws a framed box in place of the image. These are
+real `figure` environments, so figures are numbered and `\figref` resolves before any
+image exists, and swapping one for a genuine `\includegraphics` renumbers nothing.
+`students/figures/README.md` documents the swap. Delete the macro and the
+`\extrafloats` line once no placeholders remain.
+
+Two `% TODO:` markers in chapter 11 flag the support contact and author credit, which
+need confirming with the institution.
 
 ## Source of truth
 
