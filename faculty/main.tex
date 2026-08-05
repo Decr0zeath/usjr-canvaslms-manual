@@ -5,12 +5,14 @@
 % Build:  latexmk main.tex           (.latexmkrc selects pdfLaTeX)
 % Clean:  latexmk -C
 %
-% Edit prose in sections/*.tex. Edit presentation in preamble.tex.
+% Edit prose in sections/*.tex. Edit presentation in ../shared/preamble.tex,
+% which is shared with the student manual — a change there changes both.
+% Anything faculty-only belongs below the \input line, not in the shared file.
 % Never hard-code a figure number — use \figref{fig:...}.
 % ===========================================================================
 \documentclass[12pt,letterpaper]{article}
 
-\input{preamble}
+\input{../shared/preamble}
 
 \title{USJ-R Canvas LMS Simple Manual}
 \author{University of San Jose--Recoletos}

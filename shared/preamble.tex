@@ -1,16 +1,26 @@
 % ---------------------------------------------------------------------------
-% Preamble — page geometry, fonts, and the look of the manual.
+% Shared preamble — page geometry, fonts, and the look of the manuals.
+%
+% THIS FILE IS SHARED. Both faculty/main.tex and students/main.tex pull it in
+% with \input{../shared/preamble}, so the two manuals are typographically the
+% same document. A change here changes both. There is no longer a per-manual
+% preamble.tex to keep in sync.
+%
+% The relative path resolves against the directory pdflatex is run from, which
+% must be the manual's own folder (faculty/ or students/) — the same
+% requirement the figures/ paths already impose.
+%
+% To override something for one manual only, put it in that manual's main.tex
+% after the \input line, not here.
+%
 % Change presentation here; change wording in sections/.
 %
-% This is deliberately identical to faculty/preamble.tex so the two manuals are
-% typographically the same document. If you change one, change both.
-%
-% ENGINE: pdfLaTeX. The manual is set in Linux Libertine, which ships as a
+% ENGINE: pdfLaTeX. The manuals are set in Linux Libertine, which ships as a
 % LaTeX package (`libertine`) rather than as a system font, so nothing has to
 % be installed on the machine for this to build. .latexmkrc selects the engine,
 % so plain `latexmk main.tex` works.
 %
-% Sizes follow the faculty manual, which took them from the original Word file:
+% Sizes below follow the original Word document:
 %   body 12pt · section 20pt bold · subsection 16pt bold
 %   sub-subheading 14pt bold · figure caption 10pt
 % ---------------------------------------------------------------------------
@@ -18,13 +28,14 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{etoolbox}
-\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=black, citecolor=black]{hyperref}
 
 % Linux Libertine throughout — body text, headings and captions alike.
 %
 % The `libertine` package carries the fonts itself, so there is no system-font
 % dependency and no fontspec. It supplies genuine Bold, Italic and Bold Italic
-% faces, which matters because this manual bolds every Canvas UI name; nothing
+% faces, which matters because these manuals bold every Canvas UI name; nothing
 % here is a synthesised variant.
 %
 % T1 encoding is what gives the 8-bit accented glyphs and proper hyphenation of
@@ -43,10 +54,10 @@
 \pagestyle{plain}                    % centred page number in the footer
 
 % --- line spacing ----------------------------------------------------------
-% 1.15 line spacing, matching the faculty manual and the original Word file.
-% LaTeX's default leading is already 1.2x the type size, which is what Word
-% calls "single", so \linespread{1.15} is the direct equivalent of Word's 1.15.
-% Done with a bare \linespread rather than setspace to avoid another dependency.
+% 1.15 line spacing, matching the original Word document. LaTeX's default
+% leading is already 1.2x the type size, which is what Word calls "single", so
+% \linespread{1.15} is the direct equivalent of Word's 1.15 setting. Done with
+% a bare \linespread rather than setspace to avoid another dependency.
 \linespread{1.15}
 
 % --- body text is indented relative to the headings, as in the original ---
@@ -55,7 +66,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
 
-% Long unbreakable UI names ("Submit Assignment") occasionally overrun a
+% Long unbreakable UI names ("Update Course Details") occasionally overrun a
 % justified line; a little emergency stretch avoids it without \sloppy.
 \setlength{\emergencystretch}{2em}
 
@@ -79,7 +90,7 @@
   {-1.0em \@plus -0.2em}{0.4em \@plus 0.1em}%
   {\leftskip0pt\normalfont\subsubsectionsize\bfseries}}
 
-% --- figure captions: "Fig. 12.  Dashboard", centred, 10pt ----------------
+% --- figure captions: "Fig. 12.  Navigation Tab", centred, 10pt -----------
 \renewcommand{\figurename}{Fig.}
 \long\def\@makecaption#1#2{%
   \vskip\abovecaptionskip

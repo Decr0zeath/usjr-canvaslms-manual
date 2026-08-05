@@ -90,12 +90,23 @@ Typography: Linux Libertine throughout, body 12pt, section 20pt bold, subsection
 Layout:
 
 ```
+shared/
+  preamble.tex      page geometry, fonts, caption and heading styles —
+                    shared by both manuals via \input{../shared/preamble}
 faculty/
   main.tex          document skeleton and \input order
-  preamble.tex      page geometry, fonts, caption and heading styles
   sections/*.tex    one file per chapter — the prose lives here
   figures/*.png     73 numbered figures, plus the two institutional seals
+students/
+  main.tex          document skeleton and \input order
+  sections/*.tex    eight chapters — the prose lives here
+  figures/          screenshots, not yet captured
 ```
+
+Both manuals share one preamble, so they stay typographically identical and there
+is no second copy to keep in sync. Because the `\input` path is relative, **build
+from inside `faculty/` or `students/`**, not from the repo root — the `figures/`
+paths require the same.
 
 ## Contributing
 

@@ -11,20 +11,30 @@ Do not scaffold package manifests, CI, linters, or test harnesses here. Nothing 
 ## Layout
 
 ```
-faculty/        LaTeX source — the manual is authored here
+shared/
+  preamble.tex    geometry, fonts, caption and heading styles — BOTH manuals
+faculty/        LaTeX source — the faculty manual is authored here
   main.tex        skeleton, \input order, title and TOC
-  preamble.tex    geometry, fonts, caption and heading styles
   sections/       01-introduction.tex … 06-final-reminders.tex
   figures/        fig-NN-<slug>.png, plus seal-usjr.png / seal-scs.png
 students/       LaTeX source — the student manual, same structure
+  main.tex        skeleton, \input order, title and TOC
   sections/       01-introduction.tex … 08-final-reminders.tex
   figures/        README.md only so far — screenshots not yet captured
 (original) For Faculty/   frozen v1.0 Word document and its released PDF
 For Students/   released student PDFs (none yet); source is in students/
 ```
 
-`students/preamble.tex` is a deliberate copy of `faculty/preamble.tex` rather than a
-shared file, so each manual builds standalone. **Change one, change both.**
+**`shared/preamble.tex` is shared by both manuals**, pulled in by each `main.tex` with
+`\input{../shared/preamble}`. A change there changes both documents — that is the point,
+so that the two stay typographically identical. Neither manual has its own preamble.
+
+The relative path resolves against the directory pdflatex runs in, so **both manuals must
+be built from inside their own folder** (`faculty/` or `students/`), never from the repo
+root. The `figures/` paths already impose the same requirement.
+
+Anything that must differ between the two belongs in that manual's `main.tex`, after the
+`\input` line — not in the shared file.
 
 The student manual is a draft: the prose is complete and builds clean, but every
 screenshot is still outstanding. Slots are marked `% FIGURE:` in the sections with a
@@ -99,20 +109,21 @@ Before committing any new figure, confirm the redaction survives being copied ou
 - **Body text is ASCII.** Only comments contain non-ASCII characters. Keep it that way —
   write `--`, `` ` ``/`'` quotes and `$\rightarrow$` rather than pasting Unicode
   en-dashes, curly quotes or arrows, which pdfLaTeX will reject.
-- **Sizes** live in `preamble.tex` as `\sectionsize`, `\subsectionsize`,
+- **Sizes** live in `shared/preamble.tex` as `\sectionsize`, `\subsectionsize`,
   `\subsubsectionsize` and `\captionsize`: body 12pt, section 20pt bold, subsection
   16pt bold, sub-subheading 14pt bold, figure caption 10pt. All but the section weight
   were read from the original docx style definitions rather than estimated.
   **Line spacing is 1.15** via a bare `\linespread{1.15}`, matching the original Word
   document — LaTeX's default leading is already what Word calls "single".
-- **Otherwise, base packages only.** `preamble.tex` uses only `fontenc`, `libertine`,
-  `graphicx`, `etoolbox` and `hyperref`. That is why headings, captions and page
+- **Otherwise, base packages only.** `shared/preamble.tex` uses only `fontenc`,
+  `libertine`, `graphicx`, `etoolbox`, `enumitem` and `hyperref`. That is why headings,
+  captions and page
   geometry are hand-rolled rather than using `titlesec`/`caption`/`geometry`, and why
   the 1.15 spacing is a `\linespread` rather than `setspace`. Do not add a package
   dependency to solve a formatting problem without a strong reason — installing new
   packages on the local MiKTeX is unreliable, so an extra dependency may simply fail
   to build.
-- **Long URLs** need the `\UrlBreaks` extension in `preamble.tex` to break at all;
+- **Long URLs** need the `\UrlBreaks` extension in `shared/preamble.tex` to break at all;
   Canvas links have few natural break points and will otherwise run into the margin.
   Write them as `\url{...}`, not `\href{url}{url}`.
 - **Cross-references:** `\figref{fig:label}` renders "Fig. 12". `\ref{sec:label}` for
