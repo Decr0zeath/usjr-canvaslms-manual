@@ -21,6 +21,12 @@ students/       LaTeX source — the student manual, same structure
   main.tex        skeleton, \input order, \figplaceholder macro, title and TOC
   sections/       01-introduction.tex … 11-support-and-troubleshooting.tex
   figures/        README.md only so far — screenshots not yet captured
+student-slides/ materials for the live student orientation session
+  demo-run-sheet.md    action-by-action guide for delivering it
+  sandbox-setup.md     demo accounts and courses to build beforehand
+  sandbox-content.md   the grading layer a course import does not carry
+  build_deck.py        generates the slide deck (the written version)
+  course-banners/      generates course card images
 (original) For Faculty/   frozen v1.0 Word document and its released PDF
 For Students/   released student PDFs (none yet); source is in students/
 ```
@@ -52,6 +58,32 @@ image exists, and swapping one for a genuine `\includegraphics` renumbers nothin
 
 Two `% TODO:` markers in chapter 11 flag the support contact and author credit, which
 need confirming with the institution.
+
+## The orientation kit
+
+`student-slides/` holds the materials for the live student orientation — a ~90 minute
+online session delivered alongside a separate SIS talk. It is **not** part of either
+manual and does not build with them.
+
+The session is scoped as a **launcher for Passport to Canvas, not a course on Canvas**.
+It covers only what students cannot discover by clicking: notification preferences, the
+SIS enrolment model, and confirming a submission. Manual chapters 3, 4, 6, 7 and 9 are
+deliberately out of scope — that is a decision, not an omission to fix.
+
+It is delivered as a **live demo from a sandbox student account**, so
+`demo-run-sheet.md` is the operative document and the deck is the written version posted
+afterwards. `sandbox-setup.md` builds the sandbox from course imports; `sandbox-content.md`
+covers only what a Canvas course import does *not* carry — submissions, scores, comments,
+filled rubrics and annotations all have to be produced by hand.
+
+`build_deck.py` and `course-banners/make_banners.py` are **sources, not scaffolding**:
+the `.pptx` and the PNGs are build outputs, the same relationship `faculty/main.tex` has
+to `main.pdf`. Edit the script and re-run rather than editing the output. Both need only
+one third-party package (`python-pptx`, `Pillow`) and neither is a project manifest — the
+"do not scaffold" rule above still stands for everything else.
+
+Course card images carry **no text**, because Canvas draws the course name over the card
+and applies a colour overlay to it by default.
 
 ## Source of truth
 
@@ -165,4 +197,6 @@ this is the reason — compare against `(original) For Faculty/*.pdf`.
 
 - Describe the documentation change, not the file operation: `faculty: document Course
   Analytics hidden by default`, not `update tex`.
+- **Never add a `Co-Authored-By` trailer, and never sign commits as Claude or any other
+  tool.** Commits here are authored by the repository owner alone.
 - Do not commit `faculty/main.pdf` or `latexmk` artifacts; `.gitignore` covers them.
